@@ -12,6 +12,6 @@
 
 **Five-minute demo.** Start as a customer with a duplicate bill. As an agent, review the route and publish a reference-backed reply after approval. Resolve the case and switch back to the customer to leave a rating. Then compare the same outcome in the audit trail and PostgreSQL reporting view. Discuss the performance gap between the synthetic source and authored scenarios before describing the boundaries of automation.
 
-**SaaS beta preparation.** I added organization memberships and database-enforced tenant isolation, then used separate production containers to verify the customer workflow and restart persistence. I then hosted the educational portfolio on one Azure VM with isolated fictional workspaces and verified self-service access. The hosted workflow remains advisory and requires staff confirmation. [Current Azure evidence](../AZURE_DEPLOYMENT_STATUS.md)
+**SaaS beta preparation.** I added organization memberships and database-enforced tenant isolation, then used separate production containers to verify the customer workflow and restart persistence. I then hosted the educational portfolio on one Azure VM with isolated fictional workspaces and verified self-service access. The hosted workflow remains advisory and requires staff confirmation. [Current Azure evidence](evidence.md)
 
-[Project report](../FINAL_PROJECT_REPORT.md) · [Verification matrix](../FEATURE_VERIFICATION_MATRIX.md) · [Power BI guide](bi-reporting.md)
+[Project report](architecture.md) · [Verification matrix](evidence.md) · [Power BI guide](bi-reporting.md)

@@ -53,7 +53,7 @@ MiniLM produces 384-dimensional chunk embeddings. The index command updates them
 
 Critical incident rules run before the model and set Incident Management and an escalation status. Model predictions remain in review until confirmed. Pending review blocks assignment and progression. PostgreSQL row locks serialize ticket mutations and response transitions. The first public staff reply records the actual first-response event. Pending breaches appear in dashboard queries once their UTC deadline passes.
 
-Authentication uses short-lived JWTs and current account roles in the database. In explicit demo mode, synthetic accounts and sources support local replay. Staff share the operational workspace. The reporting schema projects metadata and durations independently of customer and staff text. [Power BI build guide](bi-reporting.md) · [Backup and restore](backup-restore.md)
+Authentication uses short-lived JWTs and current account roles in the database. In explicit demo mode, synthetic accounts and sources support local replay. Staff share the operational workspace. The reporting schema projects metadata and durations independently of customer and staff text. [Power BI build guide](bi-reporting.md) · [Backup and restore](deployment.md)
 
 ## SaaS beta trust boundary
 
@@ -68,4 +68,4 @@ flowchart LR
     Migration[Separate migration identity] -->|Schema and grants| RLS
 ```
 
-A beta user signs in with a secure cookie and can switch between organizations where they have an active membership. Each organization currently has one default workspace. Ticket visibility within a workspace still follows the customer and staff roles. PostgreSQL policies enforce the active organization and composite foreign keys protect relationships between tenant records. The migration identity owns schema changes and the API identity runs with restricted grants. The cloud configuration starts with rule-based triage and retrieval-only response drafts. The deployment guide shows the private Azure network and public ingress approval sequence. [Deployment architecture](../DEPLOYMENT_GUIDE.md) · [Local evidence](../PRODUCTION_READINESS.md)
+A beta user signs in with a secure cookie and can switch between organizations where they have an active membership. Each organization currently has one default workspace. Ticket visibility within a workspace still follows the customer and staff roles. PostgreSQL policies enforce the active organization and composite foreign keys protect relationships between tenant records. The migration identity owns schema changes and the API identity runs with restricted grants. The cloud configuration starts with rule-based triage and retrieval-only response drafts. The deployment guide shows the private Azure network and public ingress approval sequence. [Deployment architecture](deployment.md) · [Local evidence](evidence.md)
