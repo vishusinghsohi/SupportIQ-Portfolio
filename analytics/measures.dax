@@ -1,0 +1,77 @@
+Total Tickets = COALESCE(COUNTROWS(fact_ticket), 0)
+
+Resolved Tickets = CALCULATE([Total Tickets], KEEPFILTERS(fact_ticket[is_resolved] = TRUE()))
+
+Open Tickets = CALCULATE([Total Tickets], KEEPFILTERS(fact_ticket[is_resolved] = FALSE()))
+
+Critical Tickets = CALCULATE([Total Tickets], KEEPFILTERS(fact_ticket[is_critical] = TRUE()))
+
+Responded Tickets = CALCULATE([Total Tickets], KEEPFILTERS(fact_ticket[has_response] = TRUE()))
+
+Average First Response Minutes = AVERAGE(fact_ticket[first_response_minutes])
+
+Average Resolution Hours = AVERAGE(fact_ticket[resolution_hours])
+
+Measured SLA Tickets =
+    COALESCE(
+        COUNTROWS(FILTER(fact_ticket, fact_ticket[has_response] || fact_ticket[sla_breached])),
+        0
+    )
+
+Breached Tickets = CALCULATE([Total Tickets], KEEPFILTERS(fact_ticket[sla_breached] = TRUE()))
+
+Compliant Tickets = [Measured SLA Tickets] - [Breached Tickets]
+
+SLA Compliance = DIVIDE([Compliant Tickets], [Measured SLA Tickets])
+
+SLA Breach Rate = DIVIDE([Breached Tickets], [Measured SLA Tickets])
+
+SLA Events = COALESCE(COUNTROWS(fact_sla_event), 0)
+
+Overdue First Response Events =
+    CALCULATE(
+        [SLA Events],
+        KEEPFILTERS(fact_sla_event[event_type] = "first_response"),
+        KEEPFILTERS(fact_sla_event[event_status] = "breached"),
+        KEEPFILTERS(ISBLANK(fact_sla_event[occurred_at]))
+    )
+
+Responses by Response Date =
+    CALCULATE([Responded Tickets], USERELATIONSHIP(dim_date[date_key], fact_ticket[first_response_date_key]))
+
+Resolutions by Resolution Date =
+    CALCULATE([Resolved Tickets], USERELATIONSHIP(dim_date[date_key], fact_ticket[resolved_date_key]))
+
+Predictions = COALESCE(COUNTROWS(fact_prediction), 0)
+
+Average Confidence = AVERAGE(fact_prediction[confidence])
+
+Reviews = COALESCE(COUNTROWS(fact_review), 0)
+
+Overrides = CALCULATE([Reviews], KEEPFILTERS(fact_review[action] = "override"))
+
+Override Rate = DIVIDE([Overrides], [Reviews], 0)
+
+Tickets With Intake Prediction =
+    COALESCE(COUNTROWS(FILTER(fact_ticket, NOT ISBLANK(fact_ticket[intake_review_required]))), 0)
+
+Eligible Tickets =
+    CALCULATE([Total Tickets], KEEPFILTERS(fact_ticket[intake_review_required] == FALSE()))
+
+Eligible at Intake = DIVIDE([Eligible Tickets], [Tickets With Intake Prediction], 0)
+
+Feedback Count = COALESCE(COUNTROWS(fact_feedback), 0)
+
+Average Rating = AVERAGE(fact_feedback[rating])
+
+Favourable Ratings = CALCULATE([Feedback Count], KEEPFILTERS(fact_feedback[rating] >= 4))
+
+Favourable Rating Rate = DIVIDE([Favourable Ratings], [Feedback Count])
+
+Rated Resolved Tickets =
+    VAR RatedTicketKeys =
+        CALCULATETABLE(VALUES(fact_feedback[ticket_key]), REMOVEFILTERS(dim_date))
+    RETURN
+        CALCULATE([Resolved Tickets], KEEPFILTERS(TREATAS(RatedTicketKeys, fact_ticket[ticket_key])))
+
+Rating Coverage = DIVIDE([Rated Resolved Tickets], [Resolved Tickets])
