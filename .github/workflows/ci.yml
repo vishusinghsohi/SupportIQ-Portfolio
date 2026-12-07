@@ -1,0 +1,163 @@
+name: Portfolio validation
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: supportiq-ci-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Staged source and history policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan source and all fetched history
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          python scripts/check-publication-tree.py
+          python scripts/check-portfolio-docs.py
+          "$RUNNER_TEMP/gitleaks" git --log-opts=--all --redact=100 --no-banner
+          "$RUNNER_TEMP/gitleaks" dir --redact=100 --no-banner
+
+  application:
+    name: Python, PostgreSQL, frontend and Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+        env:
+          POSTGRES_USER: supportiq
+          POSTGRES_PASSWORD: ci_throwaway_password
+          POSTGRES_DB: supportiq_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U supportiq -d supportiq_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      SUPPORTIQ_TEST_POSTGRES_URL: postgresql+psycopg://supportiq:ci_throwaway_password@127.0.0.1:5432/supportiq_test
+      SUPPORTIQ_MODEL_ARTIFACT_PATH: tests/does-not-exist.joblib
+      SUPPORTIQ_TEST_EMBEDDINGS: '1'
+      SUPPORTIQ_TRIAGE_CONFIDENCE_THRESHOLD: '0.95'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Install locked Python dependencies and scan
+        run: |
+          python -m pip install pip==26.2
+          python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
+          python -m pip install -r backend/requirements-rag.txt pip-audit==2.10.1
+          python -m pip check
+          python -m pip_audit --progress-spinner off
+          python -m compileall -q backend/app scripts
+      - name: Run authentication, forced RLS, MiniLM and pgvector tests
+        working-directory: backend
+        env:
+          HF_HOME: ${{ runner.temp }}/supportiq-hugging-face
+        run: python -m pytest -ra --junitxml="$RUNNER_TEMP/backend-results.xml"
+      - name: Install locked frontend dependencies and run checks
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --audit-level=moderate
+          npm run build
+          npm test
+          npx playwright install --with-deps chromium
+      - name: Validate migrations on a fresh database
+        env:
+          SUPPORTIQ_ENV: demo
+          SUPPORTIQ_DATABASE_URL: postgresql+psycopg://supportiq:ci_throwaway_password@127.0.0.1:5432/supportiq_browser_test
+        working-directory: backend
+        run: |
+          python -c "import psycopg; c = psycopg.connect('postgresql://supportiq:ci_throwaway_password@127.0.0.1:5432/supportiq_test', autocommit=True); c.execute('CREATE DATABASE supportiq_browser_test'); c.close()"
+          python -m alembic upgrade head
+          python -m alembic current --check-heads
+      - name: Run all Chromium user workflows
+        working-directory: frontend
+        env:
+          SUPPORTIQ_ENV: demo
+          SUPPORTIQ_AUTO_CREATE_SCHEMA: 'false'
+          SUPPORTIQ_AUTH_ENABLED: 'true'
+          SUPPORTIQ_SEED_DEMO_DATA: 'true'
+          SUPPORTIQ_DATABASE_URL: postgresql+psycopg://supportiq:ci_throwaway_password@127.0.0.1:5432/supportiq_browser_test
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: ${{ runner.temp }}/chromium-results.xml
+        run: npm run test:e2e -- --reporter=line,junit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ always() }}
+        with:
+          name: test-results-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/*-results.xml
+          retention-days: 2
+          if-no-files-found: ignore
+
+  fresh-clone:
+    name: Fresh checkout local Compose smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build and serve isolated demo
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up --build --detach --wait --wait-timeout 180
+          curl --fail --silent --show-error http://127.0.0.1:8000/api/health
+          curl --fail --silent --show-error http://127.0.0.1:5173/ > /dev/null
+      - name: Remove disposable test stack
+        if: always()
+        run: docker compose down --volumes
+  containers:
+    name: Build and scan ${{ matrix.image.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - { name: api-core, dockerfile: backend/Dockerfile.hardened, context: backend, flags: '--target runtime-core' }
+          - { name: web, dockerfile: frontend/Dockerfile.production, context: frontend, flags: '--build-arg VITE_PORTFOLIO_MODE=true' }
+          - { name: postgres, dockerfile: infrastructure/azure/Dockerfile.postgres-canary, context: ., flags: '' }
+          - { name: caddy, dockerfile: infrastructure/azure/Dockerfile.caddy-canary, context: ., flags: '' }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build the reviewed Dockerfile
+        env:
+          IMAGE: ${{ matrix.image.name }}
+          DOCKERFILE: ${{ matrix.image.dockerfile }}
+          CONTEXT: ${{ matrix.image.context }}
+          BUILD_FLAGS: ${{ matrix.image.flags }}
+        run: |
+          read -r -a flags <<< "$BUILD_FLAGS"
+          docker build "${flags[@]}" -f "$DOCKERFILE" -t "supportiq-$IMAGE:ci" "$CONTEXT"
+      - uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2
+        with:
+          image: supportiq-${{ matrix.image.name }}:ci
+          severity-cutoff: high
+          fail-build: true
+          output-format: table
