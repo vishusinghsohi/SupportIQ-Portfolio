@@ -5,3 +5,16 @@ Dockerfile* text eol=lf
 *.yaml text eol=lf
 *.ps1 text eol=lf
 *.cmd text eol=crlf
+
+# Count genuine application and analytics sources in GitHub Linguist.
+*.py linguist-language=Python linguist-detectable=true
+*.ts linguist-language=TypeScript linguist-detectable=true
+*.tsx linguist-language=TSX linguist-detectable=true
+*.js linguist-language=JavaScript linguist-detectable=true
+*.css linguist-detectable=true
+*.html linguist-detectable=true
+*.sql linguist-detectable=true
+*.dax linguist-detectable=true
+*.yml linguist-detectable=true
+*.yaml linguist-detectable=true
+Dockerfile* linguist-language=Dockerfile linguist-detectable=true
