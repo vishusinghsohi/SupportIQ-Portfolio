@@ -8,6 +8,23 @@ Use fictional support tickets only. Create an account and verify your email (che
 
 ![Hosted SupportIQ landing page](docs/screenshots/portfolio-landing.png)
 
+## Languages & technologies
+
+| Language / format | Used for |
+| --- | --- |
+| Python | FastAPI backend, ML, data processing and automated tests |
+| TypeScript / TSX | React frontend, API integration and browser tests |
+| JavaScript | Frontend build and styling configuration |
+| SQL | PostgreSQL schema, reporting views and analytics |
+| DAX | Power BI reporting measures |
+| HTML | Frontend entry document |
+| CSS | Application layout and styling |
+| YAML | Docker Compose and GitHub Actions workflows |
+| Shell (Bash / sh) | Container build commands and CI scripts |
+| Dockerfile | Container image build definitions |
+
+Python and TypeScript are the main application languages; SQL and DAX support data and BI. YAML and Dockerfile are configuration/build formats rather than general-purpose programming languages.
+
 ## Problem and solution
 
 Support teams need to recognize urgent requests, assign ownership, track response deadlines and reply consistently. SupportIQ centralizes these tasks while keeping people accountable for critical decisions.
