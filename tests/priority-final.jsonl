@@ -1,0 +1,136 @@
+{"id":"final-critical-1","text":"Our supplier portal forwarded signed contracts to a different company.","priority":"Critical"}
+{"id":"final-critical-2","text":"The authentication redirect opened a stranger's dashboard with their case list.","priority":"Critical"}
+{"id":"final-critical-3","text":"Invoices from another account appear in our February reconciliation export.","priority":"Critical"}
+{"id":"final-critical-4","text":"The PDF we selected contained payroll for a company we have never worked with.","priority":"Critical"}
+{"id":"final-critical-5","text":"The analytics attachment includes another client’s staff records and home addresses.","priority":"Critical"}
+{"id":"final-critical-6","text":"New hires can read salaries restricted to payroll in two actual accounts.","priority":"Critical"}
+{"id":"final-critical-7","text":"A vendor phoned about private employee data they received from our reports.","priority":"Critical"}
+{"id":"final-critical-8","text":"We have a data breach and the unknown export traffic is still increasing.","priority":"Critical"}
+{"id":"final-critical-9","text":"Our contact list is downloadable in a signed-out browser.","priority":"Critical"}
+{"id":"final-critical-10","text":"A person without an account pulled live support attachments.","priority":"Critical"}
+{"id":"final-critical-11","text":"A screenshot shows our live customer statements in a public preview.","priority":"Critical"}
+{"id":"final-critical-12","text":"Sessions tied to stolen credentials are still active.","priority":"Critical"}
+{"id":"final-critical-13","text":"We have an account takeover and new settlement instructions were published.","priority":"Critical"}
+{"id":"final-critical-14","text":"An unrecognized owner appeared and outgoing payments are on their way.","priority":"Critical"}
+{"id":"final-critical-15","text":"The backup email changed without approval and a new signing token appeared.","priority":"Critical"}
+{"id":"final-critical-16","text":"A contractor who left last year is actively granting themselves roles.","priority":"Critical"}
+{"id":"final-critical-17","text":"Transfers are using a bank account nobody at our company recognizes.","priority":"Critical"}
+{"id":"final-critical-18","text":"Admins were removed after an intercepted reset and new exports are running.","priority":"Critical"}
+{"id":"final-critical-19","text":"The new owner is mailing password links to our employees from our account.","priority":"Critical"}
+{"id":"final-critical-20","text":"An unknown person became our administrator and renamed live workspaces.","priority":"Critical"}
+{"id":"final-critical-21","text":"Malformed encryption notices replaced our normal documents and whole archives are blank.","priority":"Critical"}
+{"id":"final-critical-22","text":"There are ransom instructions on the portal and our files cannot be opened.","priority":"Critical"}
+{"id":"final-critical-23","text":"The workspace is down and we cannot log cases even through the telephone queue.","priority":"Critical"}
+{"id":"final-critical-24","text":"All cashiers are blocked opening tills and stores cannot process in-person sales.","priority":"Critical"}
+{"id":"final-critical-25","text":"Every store refuses cards and the cash option was withdrawn last month.","priority":"Critical"}
+{"id":"final-critical-26","text":"The regional dispatch queue stopped and none of the stations can assign drivers.","priority":"Critical"}
+{"id":"final-critical-27","text":"Everyone gets a blank page after sign-in including the administrator.","priority":"Critical"}
+{"id":"final-critical-28","text":"No one can open the live queue to accept emergency bookings.","priority":"Critical"}
+{"id":"final-critical-29","text":"All operators are unable to assign transport jobs and there is no manual process.","priority":"Critical"}
+{"id":"final-critical-30","text":"Across the company orders will not post and our fallback machine is gone.","priority":"Critical"}
+{"id":"final-critical-31","text":"Payment capture fails at every device in twenty locations.","priority":"Critical"}
+{"id":"final-critical-32","text":"The entire operation is stalled because the merge button fails on each job.","priority":"Critical"}
+{"id":"final-critical-33","text":"The booking website times out at each of our six live depots.","priority":"Critical"}
+{"id":"final-critical-34","text":"None of the French or English agents can reach the queue and other channels are full.","priority":"Critical"}
+{"id":"final-critical-35","text":"Every branch lost access at once and the dashboard is blank.","priority":"Critical"}
+{"id":"final-critical-36","text":"Production is down after a routing update and transactions are piling up.","priority":"Critical"}
+{"id":"final-critical-37","text":"Shipment labels are empty in all workspaces and today's carrier refused dispatch.","priority":"Critical"}
+{"id":"final-critical-38","text":"A shared setting broke signing in for the entire staff, including owners.","priority":"Critical"}
+{"id":"final-critical-39","text":"At each of six stores the intake app closes during a transaction.","priority":"Critical"}
+{"id":"final-critical-40","text":"There is a service outage and both web and mobile are blank after login.","priority":"Critical"}
+{"id":"final-critical-41","text":"Live case files are gone and we have no backup since our migration.","priority":"Critical"}
+{"id":"final-critical-42","text":"We erased live records and cannot restore from the snapshots available.","priority":"Critical"}
+{"id":"final-critical-43","text":"A sync permanently deleted client documents after upstream was retired.","priority":"Critical"}
+{"id":"final-critical-44","text":"The nightly retention run wiped the only copy of several years of tickets.","priority":"Critical"}
+{"id":"final-critical-45","text":"Weeks of ledger entries disappeared even after trying recovery.","priority":"Critical"}
+{"id":"final-critical-46","text":"Archived transport files vanished and recovery reports invalid checksums.","priority":"Critical"}
+{"id":"final-critical-47","text":"We lost arbitration evidence and backups failed for the workspace.","priority":"Critical"}
+{"id":"final-critical-48","text":"We cannot recover the missing tax records from any other source.","priority":"Critical"}
+{"id":"final-critical-49","text":"The missing statements restored as an empty archive even after trying older copies.","priority":"Critical"}
+{"id":"final-critical-50","text":"The only working delivery log was overwritten with sample files.","priority":"Critical"}
+{"id":"final-critical-51","text":"Two years of claims vanished in a purge and there is no copy with our registrar.","priority":"Critical"}
+{"id":"final-critical-52","text":"The import replaced live records and recovery fails at each date we try.","priority":"Critical"}
+{"id":"final-critical-53","text":"A customer forwarded a mail merge with unrelated people's names and balances.","priority":"Critical"}
+{"id":"final-critical-54","text":"A billing API key is posting bank instructions we did not request.","priority":"Critical"}
+{"id":"final-critical-55","text":"Live contracts are visible to random accounts in the client portal.","priority":"Critical"}
+{"id":"final-critical-56","text":"The public scheduling widget loaded private addresses after an invalid code.","priority":"Critical"}
+{"id":"final-critical-57","text":"An intruder established a new login provider and is issuing new grants.","priority":"Critical"}
+{"id":"final-critical-58","text":"Shift leads at the port, airport and inland depot cannot load rosters.","priority":"Critical"}
+{"id":"final-critical-59","text":"All requests to the emergency intake addresses fail.","priority":"Critical"}
+{"id":"final-critical-60","text":"Several customers see tickets and attachments for the wrong business.","priority":"Critical"}
+{"id":"final-critical-61","text":"Our gateway is offline and nobody can submit a new order.","priority":"Critical"}
+{"id":"final-critical-62","text":"Our backup contains no records after a destructive conversion erased every live table.","priority":"Critical"}
+{"id":"final-critical-63","text":"The security console confirms a revoked token is still exporting payroll.","priority":"Critical"}
+{"id":"final-critical-64","text":"A stranger on a public help call can currently see private integration attachments.","priority":"Critical"}
+{"id":"final-high-1","text":"The primary warehouse printer is blocked but a nearby station can print today's jobs.","priority":"High"}
+{"id":"final-high-2","text":"A large unexpected charge needs review before the payment deadline.","priority":"High"}
+{"id":"final-high-3","text":"Our manager changed our security settings in error and we reverted them. There is no known unauthorized access.","priority":"High"}
+{"id":"final-high-4","text":"Please review a bank destination we updated ourselves; payment is paused pending confirmation.","priority":"High"}
+{"id":"final-high-5","text":"Two employees need urgent password resets and can still contact the team.","priority":"High"}
+{"id":"final-high-6","text":"One supplier missed its export. We delivered manually and need a fix before their next reception.","priority":"High"}
+{"id":"final-high-7","text":"Holiday shipping is due tonight and one region's export is repeatedly delayed.","priority":"High"}
+{"id":"final-high-8","text":"Three duplicate transfers went to a known supplier and we paused the extra instructions.","priority":"High"}
+{"id":"final-high-9","text":"One manager's mobile access is blocked and their desktop works.","priority":"High"}
+{"id":"final-high-10","text":"A sandbox outage simulation finished and its report is needed in an hour.","priority":"High"}
+{"id":"final-high-11","text":"One supervisor is locked out. The other two can still approve work.","priority":"High"}
+{"id":"final-high-12","text":"A high-value upload over 10 MB fails, but smaller uploads work at today's deadline.","priority":"High"}
+{"id":"final-high-13","text":"The previous security incident was contained. We need clean login metrics by handover.","priority":"High"}
+{"id":"final-high-14","text":"Half the warehouse is on read-only mode but manual entry is working.","priority":"High"}
+{"id":"final-high-15","text":"A requester says a missing discount is critical to them but their order shipped.","priority":"High"}
+{"id":"final-high-16","text":"One department is missing from an assignment report finance needs for payroll.","priority":"High"}
+{"id":"final-high-17","text":"An isolated kiosk is offline and other kiosks and the web still receive orders.","priority":"High"}
+{"id":"final-high-18","text":"A report issue blocks a release later today while all underlying data remains intact.","priority":"High"}
+{"id":"final-high-19","text":"We removed a contractor from the wrong internal group and need correction before their shift.","priority":"High"}
+{"id":"final-high-20","text":"The certificate of a retired integration is creating alerts but the live certificate works.","priority":"High"}
+{"id":"final-high-21","text":"Our own test and production tenants share a billing alias; finance wants to separate today's statement.","priority":"High"}
+{"id":"final-high-22","text":"An urgently needed finance spreadsheet was lost locally, but source records are still in the portal.","priority":"High"}
+{"id":"final-high-23","text":"One branch calls its payment failure an outage and customers can pay at its staffed desk.","priority":"High"}
+{"id":"final-high-24","text":"Two approval requests are timing out for one team and staff can complete them manually today.","priority":"High"}
+{"id":"final-medium-1","text":"Calendar printouts abbreviate the time zone incorrectly.","priority":"Medium"}
+{"id":"final-medium-2","text":"An archived employee still shows as author of the note they wrote.","priority":"Medium"}
+{"id":"final-medium-3","text":"Can links copied into chat carry the ticket number by default?","priority":"Medium"}
+{"id":"final-medium-4","text":"A different workspace I own has a format I'd like to copy to my own reports.","priority":"Medium"}
+{"id":"final-medium-5","text":"I can see invoice reminders for a paid balance within my own company.","priority":"Medium"}
+{"id":"final-medium-6","text":"A past activity entry has the wrong date in the French layout.","priority":"Medium"}
+{"id":"final-medium-7","text":"A downloaded printer layout cuts off some labels.","priority":"Medium"}
+{"id":"final-medium-8","text":"The feedback confirmation banner appeared twice.","priority":"Medium"}
+{"id":"final-medium-9","text":"We want to investigate our higher usage total and can still generate underlying reports.","priority":"Medium"}
+{"id":"final-medium-10","text":"Changing the subject sometimes reopens the duplicate case.","priority":"Medium"}
+{"id":"final-medium-11","text":"The welcome email was sent to the right address and bounced. The team member joins next week.","priority":"Medium"}
+{"id":"final-medium-12","text":"A few staff cannot find the new login option in their existing dashboard.","priority":"Medium"}
+{"id":"final-medium-13","text":"A date-filtered report opens only with the default time range.","priority":"Medium"}
+{"id":"final-medium-14","text":"We found no sign of unauthorized access and the timeline shows an unfamiliar browser version.","priority":"Medium"}
+{"id":"final-medium-15","text":"How do we change the billing reference on a previously issued invoice in our own organization?","priority":"Medium"}
+{"id":"final-medium-16","text":"One sandbox comment attachment expired; we still have the original.","priority":"Medium"}
+{"id":"final-medium-17","text":"The dashboard takes a few seconds to refresh after changing filters.","priority":"Medium"}
+{"id":"final-medium-18","text":"Several users cannot change their avatar because of a file validation error.","priority":"Medium"}
+{"id":"final-medium-19","text":"An optional phone field has incorrect brackets after editing.","priority":"Medium"}
+{"id":"final-medium-20","text":"Two feedback rows have unexpected types in spreadsheet export.","priority":"Medium"}
+{"id":"final-medium-21","text":"One digest was sent before its delivery window and reached the usual recipients.","priority":"Medium"}
+{"id":"final-medium-22","text":"A search query ignores some punctuation around quoted terms.","priority":"Medium"}
+{"id":"final-medium-23","text":"An authorized customer received two copies of their own invoice.","priority":"Medium"}
+{"id":"final-medium-24","text":"Optional metadata is missing from a summary but original cases are complete.","priority":"Medium"}
+{"id":"final-low-1","text":"Please move the help icon nearer to the account menu in a future release.","priority":"Low"}
+{"id":"final-low-2","text":"Can a guest change their own notification preferences?","priority":"Low"}
+{"id":"final-low-3","text":"Could you send an example of the custom report header?","priority":"Low"}
+{"id":"final-low-4","text":"What is the difference between snoozed and closed tickets?","priority":"Low"}
+{"id":"final-low-5","text":"Can I see a demonstration of the emergency policy?","priority":"Low"}
+{"id":"final-low-6","text":"How do we practice for an outage without affecting actual work?","priority":"Low"}
+{"id":"final-low-7","text":"Please explain the account takeover policy for a training worksheet.","priority":"Low"}
+{"id":"final-low-8","text":"Could default comments use a larger font on mobile?","priority":"Low"}
+{"id":"final-low-9","text":"How do refunds appear in the export?","priority":"Low"}
+{"id":"final-low-10","text":"Where can I find a browser sign-in tutorial?","priority":"Low"}
+{"id":"final-low-11","text":"Can a future release reorder columns in our digest?","priority":"Low"}
+{"id":"final-low-12","text":"I'd like multi-user filters for a planning meeting next year.","priority":"Low"}
+{"id":"final-low-13","text":"May we share a blank statement template with our bank?","priority":"Low"}
+{"id":"final-low-14","text":"How can we export archived files with ordinary permissions?","priority":"Low"}
+{"id":"final-low-15","text":"Could receipt totals support locale-specific number formatting?","priority":"Low"}
+{"id":"final-low-16","text":"Which columns are included in CSV by default?","priority":"Low"}
+{"id":"final-low-17","text":"Where do we submit requests for new notification languages?","priority":"Low"}
+{"id":"final-low-18","text":"Could I print the data breach training guide?","priority":"Low"}
+{"id":"final-low-19","text":"What does another workspace for our own company cost?","priority":"Low"}
+{"id":"final-low-20","text":"Can a workspace have a shorter display name without changing our domain?","priority":"Low"}
+{"id":"final-low-21","text":"Please point me to normal invoice download instructions.","priority":"Low"}
+{"id":"final-low-22","text":"The arrow icon could be more intuitive after a redesign.","priority":"Low"}
+{"id":"final-low-23","text":"Can we bookmark managers' common views?","priority":"Low"}
+{"id":"final-low-24","text":"Could you send a sample management report for next month?","priority":"Low"}

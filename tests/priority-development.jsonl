@@ -1,0 +1,48 @@
+{"id":"development-critical-1","text":"All branch cashiers are blocked at checkout, with no alternate way to take payments.","priority":"Critical"}
+{"id":"development-critical-2","text":"Our statement contains invoices from another customer.","priority":"Critical"}
+{"id":"development-critical-3","text":"Someone replaced our recovery address and removed the admins. New invites are still being sent.","priority":"Critical"}
+{"id":"development-critical-4","text":"Every warehouse gets a blank order screen and dispatch has stopped.","priority":"Critical"}
+{"id":"development-critical-5","text":"Customer forms disappeared after sync and we cannot restore them.","priority":"Critical"}
+{"id":"development-critical-6","text":"Unknown operators have active admin sessions and are changing roles.","priority":"Critical"}
+{"id":"development-critical-7","text":"The platform is down and the pickups cannot be assigned.","priority":"Critical"}
+{"id":"development-critical-8","text":"Payroll files are visible in a publicly accessible directory.","priority":"Critical"}
+{"id":"development-critical-9","text":"Our incident team confirmed stolen credentials with active sessions.","priority":"Critical"}
+{"id":"development-critical-10","text":"A scheduled digest shows reports from a different tenant.","priority":"Critical"}
+{"id":"development-critical-11","text":"At all sites the overview is blank and staff cannot start shifts.","priority":"Critical"}
+{"id":"development-critical-12","text":"An import wiped the only copy of our audit records and recovery failed.","priority":"Critical"}
+{"id":"development-high-1","text":"West branch cannot finish billing but other locations work.","priority":"High"}
+{"id":"development-high-2","text":"Enrollment failed for thirty customers and manual registration works slowly.","priority":"High"}
+{"id":"development-high-3","text":"Bulk account suspend fails for two admins but individual suspension works.","priority":"High"}
+{"id":"development-high-4","text":"Our own supervisor sent the wrong role grant and we reversed it.","priority":"High"}
+{"id":"development-high-5","text":"Finance needs a corrected invoice to release today's vendor payment.","priority":"High"}
+{"id":"development-high-6","text":"Some staff cannot attach files through the portal but email attachments work.","priority":"High"}
+{"id":"development-high-7","text":"The weekly management meeting cannot proceed using the incorrect dashboard.","priority":"High"}
+{"id":"development-high-8","text":"Two shifts cannot access the normal queue; a supervisor can print assignments.","priority":"High"}
+{"id":"development-high-9","text":"A double charge will block our purchase approval this afternoon.","priority":"High"}
+{"id":"development-high-10","text":"One department's batch invoices failed; individual download works.","priority":"High"}
+{"id":"development-high-11","text":"One integration stopped and jobs can be filed through the portal.","priority":"High"}
+{"id":"development-high-12","text":"The partner deadline is today and one bulk export fails with certain dates.","priority":"High"}
+{"id":"development-medium-1","text":"The export omits a workspace name from one saved report.","priority":"Medium"}
+{"id":"development-medium-2","text":"Sign-out leaves the notification panel visible in another browser tab.","priority":"Medium"}
+{"id":"development-medium-3","text":"An invoice line shows an unexpected tax that we need to reconcile next month.","priority":"Medium"}
+{"id":"development-medium-4","text":"A dashboard filter resets when the browser is restarted.","priority":"Medium"}
+{"id":"development-medium-5","text":"I sent a new invitation but it is already labelled expired.","priority":"Medium"}
+{"id":"development-medium-6","text":"The report preview shows the wrong title after saving.","priority":"Medium"}
+{"id":"development-medium-7","text":"The source cases are correct but two report totals contradict each other.","priority":"Medium"}
+{"id":"development-medium-8","text":"A printout has commas where we expected a period.","priority":"Medium"}
+{"id":"development-medium-9","text":"Can you look into the receipt scheduler using an old owner name?","priority":"Medium"}
+{"id":"development-medium-10","text":"One scheduled digest was fifteen minutes late.","priority":"Medium"}
+{"id":"development-medium-11","text":"I cannot change the contact number on an old ticket.","priority":"Medium"}
+{"id":"development-medium-12","text":"One tab shows the legacy left-hand navigation.","priority":"Medium"}
+{"id":"development-low-1","text":"Where can I find the quarterly sample report?","priority":"Low"}
+{"id":"development-low-2","text":"Can we add our own logo to the welcome screen?","priority":"Low"}
+{"id":"development-low-3","text":"Please send me the Professional plan feature list.","priority":"Low"}
+{"id":"development-low-4","text":"How do I rename a new dashboard?","priority":"Low"}
+{"id":"development-low-5","text":"Where is the outage playbook for our orientation?","priority":"Low"}
+{"id":"development-low-6","text":"Can the system display dark mode in a future version?","priority":"Low"}
+{"id":"development-low-7","text":"What is the default schedule time zone?","priority":"Low"}
+{"id":"development-low-8","text":"Please show me where to change my preferred reply language.","priority":"Low"}
+{"id":"development-low-9","text":"Can we have a shortcut for pinned projects?","priority":"Low"}
+{"id":"development-low-10","text":"How do reopened tickets appear in customer history?","priority":"Low"}
+{"id":"development-low-11","text":"Where is the statement template for next quarter?","priority":"Low"}
+{"id":"development-low-12","text":"What types of decals can I include in a welcome page?","priority":"Low"}

@@ -1,0 +1,7 @@
+# Responsible AI controls
+
+Critical incident rules run before the classifier. They assign the Incident Management queue and require human review. The calibrated model makes advisory suggestions only. A rule-based fallback keeps the demo usable where a model artifact is unavailable. High-risk and low-confidence intake remains subject to review, and the system never auto-closes tickets.
+
+The assistant retrieves approved fictional policy excerpts, treats the excerpts and ticket text as untrusted input, and validates that returned citations match retrieved source IDs. Its response record includes provider, model, status, citations, and approval actor. Blocked and unsupported drafts cannot be published. A separate staff action publishes an approved draft into the ticket conversation. Human review covers factual accuracy, wording, and any sensitive content. Citation membership alone does not verify factual grounding.
+
+The synthetic benchmark remains optimistic after a grouped split. The authored holdout indicates substantial domain shift and overconfidence, particularly for critical cases. The dashboard reserves classification accuracy for a separately verified operational evaluation. Before using the model outside the demo, benchmark operational labels, subgroup performance, critical recall, calibration, and failure cases with the intended reviewers. [Model card](../reports/ml/model_card.md) · [Security assessment](security-privacy-assessment.md)

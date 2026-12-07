@@ -1,0 +1,32 @@
+{"id":"calibration-critical-1","text":"An unrelated client's protected export opened when I clicked our ticket.","priority":"Critical"}
+{"id":"calibration-critical-2","text":"Every depot is unable to commit manifests and carriers leave soon.","priority":"Critical"}
+{"id":"calibration-critical-3","text":"A new stranger's account is granting owner privileges.","priority":"Critical"}
+{"id":"calibration-critical-4","text":"Last month’s ledger records vanished and the restore fails again.","priority":"Critical"}
+{"id":"calibration-critical-5","text":"All staff see 503 errors and nobody can submit a ticket.","priority":"Critical"}
+{"id":"calibration-critical-6","text":"Confidential documents appear in unauthenticated search results.","priority":"Critical"}
+{"id":"calibration-critical-7","text":"The payment destination changed without approval and settlements are happening now.","priority":"Critical"}
+{"id":"calibration-critical-8","text":"Users in different workspaces are reading our live support emails.","priority":"Critical"}
+{"id":"calibration-high-1","text":"One clinic cannot schedule afternoon jobs but others are handling overflow.","priority":"High"}
+{"id":"calibration-high-2","text":"Download fails for two invoices but the agent can retrieve them individually.","priority":"High"}
+{"id":"calibration-high-3","text":"A bonus is missing from payroll due tomorrow but the other figures reconcile.","priority":"High"}
+{"id":"calibration-high-4","text":"Archiving stalled and blocks the handover yet active service continues.","priority":"High"}
+{"id":"calibration-high-5","text":"Four people cannot log in on mobile but desktop works.","priority":"High"}
+{"id":"calibration-high-6","text":"Compliance needs the expected security exercise logs by today.","priority":"High"}
+{"id":"calibration-high-7","text":"Today's exports have malformed dates and a partner deadline is close.","priority":"High"}
+{"id":"calibration-high-8","text":"An employee was invited into the wrong group and we must remove their role.","priority":"High"}
+{"id":"calibration-medium-1","text":"A non-default date filter miscalculates the report total.","priority":"Medium"}
+{"id":"calibration-medium-2","text":"A former employee displays as author of an old saved template.","priority":"Medium"}
+{"id":"calibration-medium-3","text":"A narrow browser window makes two buttons overlap.","priority":"Medium"}
+{"id":"calibration-medium-4","text":"We received two receipts but the charges match the invoice.","priority":"Medium"}
+{"id":"calibration-medium-5","text":"An optional field disappears if I begin it with a space.","priority":"Medium"}
+{"id":"calibration-medium-6","text":"A recent timer expiry conflicts with the time in our emailed invitation.","priority":"Medium"}
+{"id":"calibration-medium-7","text":"My report shows outdated currency preferences.","priority":"Medium"}
+{"id":"calibration-medium-8","text":"An old notification subscription copied our manager again.","priority":"Medium"}
+{"id":"calibration-low-1","text":"Which browsers work on a tablet?","priority":"Low"}
+{"id":"calibration-low-2","text":"Is a round logo supported?","priority":"Low"}
+{"id":"calibration-low-3","text":"Please add a shortcut to open notes someday.","priority":"Low"}
+{"id":"calibration-low-4","text":"What is your account activity retention window?","priority":"Low"}
+{"id":"calibration-low-5","text":"Where is a PDF of the new pricing schedule?","priority":"Low"}
+{"id":"calibration-low-6","text":"How do I request a personal-data download?","priority":"Low"}
+{"id":"calibration-low-7","text":"Can you send me the new team lead invitation guide?","priority":"Low"}
+{"id":"calibration-low-8","text":"Can I see a demonstration of the archive feature?","priority":"Low"}

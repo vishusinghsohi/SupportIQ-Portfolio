@@ -1,0 +1,52 @@
+{"id":"challenge-01","text":"How should we explain the difference between the public and internal comment fields?","priority":"Low"}
+{"id":"challenge-02","text":"Can we add a second signature line for signed receipts in next quarter's update?","priority":"Low"}
+{"id":"challenge-03","text":"After a deploy, no live orders reach our preparation screens and there is no manual order intake running.","priority":"Critical"}
+{"id":"challenge-04","text":"A manager is locked out on a company laptop but another authorized supervisor is approving requests today.","priority":"High"}
+{"id":"challenge-05","text":"Removing a note is reflected in the case but a cached preview retains it until refresh.","priority":"Medium"}
+{"id":"challenge-06","text":"What dictionaries are available for translations of time zones?","priority":"Low"}
+{"id":"challenge-07","text":"An outside vendor showed receiving our roster of employees and their personal telephone numbers.","priority":"Critical"}
+{"id":"challenge-08","text":"We selected read-only on a proof workspace and found one label that still says editable; saving is denied as expected.","priority":"Medium"}
+{"id":"challenge-09","text":"A person we cannot identify removed our account's two owners and scheduled 400 document exports under our customer name.","priority":"Critical"}
+{"id":"challenge-10","text":"How can we rehearse a data breach playbook for one hour using fake records?","priority":"Low"}
+{"id":"challenge-11","text":"All employees received a scheduled outage drill invitation and the owner needs confirmations for court tomorrow.","priority":"High"}
+{"id":"challenge-12","text":"Our payment processor miscategorized a set of transactions as closed. Funds went to the correct accounts but verification delays operations.","priority":"High"}
+{"id":"challenge-13","text":"The evening approval queue is unavailable on mobile. Approvers can still perform their duties from the website.","priority":"High"}
+{"id":"challenge-14","text":"A stranger's payment report opens in our portal, and we confirmed that the account lacks any relationship to us.","priority":"Critical"}
+{"id":"challenge-15","text":"A unauthenticated request returned the current week's payroll workbook with private staff records.","priority":"Critical"}
+{"id":"challenge-16","text":"We are seeing active administrators export customer attachments after their access was revoked.","priority":"Critical"}
+{"id":"challenge-17","text":"Our weekly import processed but left the icon showing a spinning wheel until refresh.","priority":"Medium"}
+{"id":"challenge-18","text":"A report from a tenant owned by my company sorts first when I switch between my authorized workspaces.","priority":"Medium"}
+{"id":"challenge-19","text":"Thirteen customer requests are stuck in one location. Nearby locations can pick them up manually and did so for the first shift.","priority":"High"}
+{"id":"challenge-20","text":"Where do employees edit the default greeting on an invitation?","priority":"Low"}
+{"id":"challenge-21","text":"Reports are failing only for bulk attachments; individually generated reports still work, but a partner deadline is in two hours.","priority":"High"}
+{"id":"challenge-22","text":"The receipt header shows the older currency symbol. Actual charges and accounting exports use the expected currency.","priority":"Medium"}
+{"id":"challenge-23","text":"Could you add an optional confirmation sound when representatives close a ticket?","priority":"Low"}
+{"id":"challenge-24","text":"Two major customer ledgers appeared in an unprotected public report on our site; unrelated visitors have already accessed the report.","priority":"Critical"}
+{"id":"challenge-25","text":"The export includes our own branch codes and the zeroes disappeared at the front of some fields.","priority":"Medium"}
+{"id":"challenge-26","text":"The agenda is blocked for one department because their private report job is slow. They can copy the numbers from the underlying ledger.","priority":"High"}
+{"id":"challenge-27","text":"The only copy of our compliance records was wiped and the backup vendor confirmed no restore point exists.","priority":"Critical"}
+{"id":"challenge-28","text":"A charge appeared twice against the known approved supplier. Payments have been paused and finance needs a review by end of day.","priority":"High"}
+{"id":"challenge-29","text":"Where should clients put our organization nickname on the renewal form?","priority":"Low"}
+{"id":"challenge-30","text":"Outbound deliveries for every district are unassigned after the routing update. Drivers are sitting idle with no offline manifest.","priority":"Critical"}
+{"id":"challenge-31","text":"An invoice shows the previous mailing address but the amount and payee are correct.","priority":"Medium"}
+{"id":"challenge-32","text":"Could you look why a notification is sent to authorized employees twice with the same content?","priority":"Medium"}
+{"id":"challenge-33","text":"A login screen suddenly went blank for one kiosk. Customers are being sent to the two working kiosks.","priority":"High"}
+{"id":"challenge-34","text":"We have to show an inventory list in court today. One customer’s PDF export has the wrong page numbering and the source entries are complete.","priority":"High"}
+{"id":"challenge-35","text":"Neither web nor mobile can accept customer cases at any branch, and incoming support telephony is already down.","priority":"Critical"}
+{"id":"challenge-36","text":"One admin granted a legitimate colleague the wrong role. Affected access was removed and the manager needs confirmation before an audit.","priority":"High"}
+{"id":"challenge-37","text":"We created two valid employee invitation links and one expired thirty minutes early.","priority":"Medium"}
+{"id":"challenge-38","text":"Can I download the latest sample company billing statement for training?","priority":"Low"}
+{"id":"challenge-39","text":"Can you share a link to a guide about detecting potential account takeover?","priority":"Low"}
+{"id":"challenge-40","text":"Our normal dashboard correctly shows all requests. One saved date filter misorders entries.","priority":"Medium"}
+{"id":"challenge-41","text":"What is the default date range on the data export?","priority":"Low"}
+{"id":"challenge-42","text":"An unauthorized owner is still issuing password reset links from our workspace to customer accounts.","priority":"Critical"}
+{"id":"challenge-43","text":"The invoicing integration failed to send half today's PDFs and the team has a same-day reconciliation deadline. Each can be downloaded manually.","priority":"High"}
+{"id":"challenge-44","text":"The public contact form on our site has an incorrect phone format and our support inbox is working.","priority":"Medium"}
+{"id":"challenge-45","text":"Tomorrow's production queue was replaced by last year's archive, and neither the replicas nor the exported file can be read.","priority":"Critical"}
+{"id":"challenge-46","text":"All check-in kiosks are rejecting patients and we have no clerk available to handle arrivals on paper.","priority":"Critical"}
+{"id":"challenge-47","text":"Is there a recommended way to print our outage simulation scenario?","priority":"Low"}
+{"id":"challenge-48","text":"The emergency dispatch web form gives a blank screen for every dispatcher at the same time.","priority":"Critical"}
+{"id":"challenge-49","text":"Our account can browse another tenant's private incident history, including discussions about restricted records.","priority":"Critical"}
+{"id":"challenge-50","text":"Could you add color choices for category tags at a future release?","priority":"Low"}
+{"id":"challenge-51","text":"A staging report showed a fake customer name from a synthetic dataset; our live ticket history is unaffected.","priority":"Medium"}
+{"id":"challenge-52","text":"A customer reported that a key change replaced our verified payout destination with an unrecognized account just before settlement.","priority":"Critical"}

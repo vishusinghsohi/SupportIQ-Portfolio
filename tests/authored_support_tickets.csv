@@ -1,0 +1,33 @@
+text,category_label,priority_normalized,sentiment_normalized,department_normalized
+"QuickBooks import stops before month-end reconciliation can finish.",connectors,High,Negative,Technical Support
+"Can our warehouse sync use a service identity?",connectors,Low,Neutral,Technical Support
+"The Snowflake pull overwrites current balances with yesterday's records.",connectors,High,Negative,Technical Support
+"Can a private BigQuery dataset be linked across projects?",connectors,Low,Neutral,Technical Support
+"Sales totals disappear on our wallboard after choosing the fiscal week.",dashboards,Medium,Neutral,Technical Support
+"I'd like a summarized read-only screen for the finance meeting.",dashboards,Low,Neutral,Technical Support
+"The shared overview is blank at every branch and nobody can start shifts.",dashboards,Critical,Negative,Technical Support
+"Where do I lock the order of panels on a shared view?",dashboards,Low,Neutral,Technical Support
+"Only page us after the same threshold fails twice in succession.",alerts,Low,Neutral,Technical Support
+"The pager stayed silent during two missed settlements. This is unacceptable.",alerts,High,Negative,Technical Support
+"A former lead still receives our daily warning messages.",alerts,Medium,Neutral,Technical Support
+"Can warning messages be silenced during our maintenance window?",alerts,Low,Neutral,Technical Support
+"Our board pack PDF shows the wrong quarter and is due today.",reports,High,Negative,Technical Support
+"The spreadsheet export drops leading zeroes from store codes.",reports,Medium,Neutral,Technical Support
+"How do I send a recurring statement to our accountant?",reports,Low,Neutral,Technical Support
+"A scheduled delivery exposed another client's financial records.",reports,Critical,Negative,Incident Management
+"Affiliate sales are all credited to Direct since deployment.",attribution,High,Negative,Technical Support
+"Is first-touch conversion credit available?",attribution,Low,Neutral,Technical Support
+"Can internal referrals be excluded from the acquisition funnel?",attribution,Low,Neutral,Technical Support
+"The same sale is counted under two partner campaigns.",attribution,Medium,Neutral,Technical Support
+"You debited the yearly subscription twice. Reverse one payment today.",billing,High,Negative,Billing and Finance
+"Where is the VAT receipt for our last renewal?",billing,Low,Neutral,Billing and Finance
+"Can you move our prepaid balance to the parent company's subscription?",billing,Medium,Neutral,Billing and Finance
+"An account takeover changed our payment destination without our knowledge.",billing,Critical,Negative,Incident Management
+"A stranger became an owner. We suspect unauthorized access.",users_workspace,Critical,Negative,Incident Management
+"My invite opens the sign-in screen but never completes membership.",users_workspace,Medium,Neutral,Technical Support
+"I need to hand account ownership to a colleague and remove myself.",users_workspace,Low,Neutral,Account Management
+"How many external reviewers can we invite before changing plans?",users_workspace,Low,Neutral,Account Management
+"We cannot select a new North Star metric for our conversion target.",northstar,Medium,Negative,Technical Support
+"Who owns the key metric definition for the executive scorecard?",northstar,Low,Neutral,Technical Support
+"Yesterday's primary metric keeps showing after changing the calculation.",northstar,Medium,Neutral,Technical Support
+"Can I see the history of changes to the team's North Star goal?",northstar,Low,Neutral,Technical Support
