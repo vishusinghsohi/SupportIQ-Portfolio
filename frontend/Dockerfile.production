@@ -1,0 +1,20 @@
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY index.html tsconfig.json tsconfig.node.json vite.config.ts postcss.config.js tailwind.config.js ./
+COPY src ./src
+ARG VITE_BETA_CONTACT=
+ARG VITE_PORTFOLIO_MODE=false
+ENV VITE_BETA_CONTACT=$VITE_BETA_CONTACT VITE_PORTFOLIO_MODE=$VITE_PORTFOLIO_MODE VITE_PRODUCT_SITE=true VITE_API_BASE=/api
+RUN npm run build
+
+FROM nginxinc/nginx-unprivileged:mainline-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+USER root
+RUN apk upgrade --no-cache
+COPY --chown=101:0 nginx.production.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build --chown=101:0 /app/dist /usr/share/nginx/html
+ENV NGINX_ENVSUBST_FILTER=SUPPORTIQ_API_UPSTREAM
+USER 101
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]

@@ -1,0 +1,14 @@
+node_modules
+.cache
+.env*
+playwright-report
+test-results
+dist
+.vite
+.git
+*.log
+.env*
+*.pem
+*.key
+test-results
+playwright-report
