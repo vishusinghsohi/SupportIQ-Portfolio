@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: supportiq-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-supportiq}
+      POSTGRES_USER: ${POSTGRES_USER:-supportiq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create a local .env from .env.example}
+    volumes:
+      - supportiq-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: ${SUPPORTIQ_BUILD_CONTEXT_ROOT:-.}/backend
+      dockerfile: Dockerfile
+      args:
+        INSTALL_RAG: ${SUPPORTIQ_INSTALL_RAG:-0}
+    container_name: supportiq-backend
+    restart: unless-stopped
+    environment:
+      SUPPORTIQ_ENV: ${SUPPORTIQ_ENV:-development}
+      SUPPORTIQ_DATABASE_URL: ${SUPPORTIQ_DATABASE_URL:?Set SUPPORTIQ_DATABASE_URL in .env}
+      SUPPORTIQ_AUTH_ENABLED: ${SUPPORTIQ_AUTH_ENABLED:-true}
+      SUPPORTIQ_JWT_SECRET: ${SUPPORTIQ_JWT_SECRET:-}
+      SUPPORTIQ_DEMO_PASSWORD: ${SUPPORTIQ_DEMO_PASSWORD:-}
+      SUPPORTIQ_SEED_DEMO_DATA: ${SUPPORTIQ_SEED_DEMO_DATA:-false}
+      SUPPORTIQ_RATE_LIMIT: ${SUPPORTIQ_RATE_LIMIT:-300}
+      SUPPORTIQ_LOGIN_RATE_LIMIT: ${SUPPORTIQ_LOGIN_RATE_LIMIT:-20}
+      SUPPORTIQ_SEMANTIC_SEARCH: ${SUPPORTIQ_SEMANTIC_SEARCH:-false}
+      SUPPORTIQ_RAG_PROVIDER: ${SUPPORTIQ_RAG_PROVIDER:-none}
+      SUPPORTIQ_RAG_MODEL: ${SUPPORTIQ_RAG_MODEL:-}
+      SUPPORTIQ_OLLAMA_URL: ${SUPPORTIQ_OLLAMA_URL:-http://host.docker.internal:11434}
+      SUPPORTIQ_PROVIDER_TIMEOUT: ${SUPPORTIQ_PROVIDER_TIMEOUT:-20}
+      SUPPORTIQ_RAG_MIN_SIMILARITY: ${SUPPORTIQ_RAG_MIN_SIMILARITY:-0.43}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      HF_HOME: /app/model-cache
+      SUPPORTIQ_AUTO_CREATE_SCHEMA: "false"
+      SUPPORTIQ_CORS_ORIGINS: ${SUPPORTIQ_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      SUPPORTIQ_MODEL_ARTIFACT_PATH: /app/ml/artifacts/triage_models.joblib
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./ml/artifacts:/app/ml/artifacts:ro
+      - supportiq-model-cache:/app/model-cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    build:
+      context: ${SUPPORTIQ_BUILD_CONTEXT_ROOT:-.}/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: ${VITE_API_BASE:-/api}
+    container_name: supportiq-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+
+volumes:
+  supportiq-postgres-data:
+  supportiq-model-cache:
