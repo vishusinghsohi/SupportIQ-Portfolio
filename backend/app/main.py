@@ -517,7 +517,7 @@ def create_response_draft(
     user: User = Depends(require_roles("support_agent", "support_manager", "administrator")),
     db: Session = Depends(get_db),
 ) -> ResponseDraftResponse:
-    ticket = _ticket_for_user(db, ticket_id, user, lock=bool(db.info.get("portfolio_workspace")))
+    ticket = _ticket_for_user(db, ticket_id, user, lock=True)
     if db.info.get("portfolio_workspace") and db.scalar(select(func.count()).select_from(GeneratedResponse)
             .where(GeneratedResponse.ticket_id == ticket.id)) >= 12:
         raise HTTPException(status_code=409, detail="This portfolio ticket has reached its draft limit")
@@ -559,19 +559,28 @@ def list_response_drafts(
     return [_response_draft_response(db, draft) for draft in drafts]
 
 
+def _lock_response_draft(db: Session, draft_id: int) -> tuple[Ticket, GeneratedResponse]:
+    # Both callers require an agent role. Scope both queries and take the
+    # ticket lock before the draft lock, just as customer comments do.
+    ticket_pk = db.scalar(select(GeneratedResponse.ticket_id).where(GeneratedResponse.id == draft_id))
+    ticket = db.scalar(select(Ticket).where(Ticket.id == ticket_pk).with_for_update())
+    if ticket is None:
+        raise HTTPException(status_code=404, detail="Response draft not found")
+    draft = db.scalar(select(GeneratedResponse).where(
+        GeneratedResponse.id == draft_id, GeneratedResponse.ticket_id == ticket.id
+    ).with_for_update().execution_options(populate_existing=True))
+    if draft is None:
+        raise HTTPException(status_code=404, detail="Response draft not found")
+    return ticket, draft
+
+
 @app.post("/api/response-drafts/{draft_id}/approve", response_model=ResponseDraftResponse)
 def approve_response_draft(
     draft_id: int,
     user: User = Depends(require_roles("support_agent", "support_manager", "administrator")),
     db: Session = Depends(get_db),
 ) -> ResponseDraftResponse:
-    draft = db.get(GeneratedResponse, draft_id, with_for_update=True)
-    if not draft:
-        raise HTTPException(status_code=404, detail="Response draft not found")
-    ticket = db.get(Ticket, draft.ticket_id)
-    if not ticket:
-        raise HTTPException(status_code=404, detail="Ticket not found")
-    ticket = _ticket_for_user(db, ticket.public_id, user)
+    ticket, draft = _lock_response_draft(db, draft_id)
     if draft.approval_status != "draft" or not draft.source_document_ids or draft.body.startswith("Draft blocked:"):
         raise HTTPException(status_code=409, detail="Only draft responses can be approved")
     now = datetime.now(timezone.utc)
@@ -597,12 +606,7 @@ def send_response_draft(
     user: User = Depends(require_roles("support_agent", "support_manager", "administrator")),
     db: Session = Depends(get_db),
 ) -> ResponseDraftResponse:
-    draft = db.get(GeneratedResponse, draft_id, with_for_update=True)
-    if not draft:
-        raise HTTPException(status_code=404, detail="Response draft not found")
-    ticket = db.get(Ticket, draft.ticket_id, with_for_update=True)
-    if not ticket:
-        raise HTTPException(status_code=404, detail="Ticket not found")
+    ticket, draft = _lock_response_draft(db, draft_id)
     if draft.approval_status == "sent":
         return _response_draft_response(db, draft)
     if draft.approval_status != "approved":

@@ -199,6 +199,7 @@ function App() {
       ])
       setDashboard(dashboardData)
       setTickets(ticketData)
+      setSelectedTicket((current) => current ? ticketData.find((item) => item.id === current.id) ?? null : null)
       setKnowledgeBase(kbData)
       setAuditLogs(auditData)
       setApiError(null)
@@ -476,7 +477,7 @@ function App() {
         </main>
       </div>
 
-      {selectedTicket && activePage !== 'AI Triage' && <TicketDrawer key={selectedTicket.id} ticket={selectedTicket} canOperate={Boolean(currentUser?.roles.some((role) => ['support_agent', 'support_manager', 'administrator'].includes(role)))} onClose={() => setSelectedTicket(null)} onReview={handleReview} onStatusUpdate={handleStatusUpdate} onAssign={handleAssignment} onReply={() => { void api.dashboard().then(setDashboard).catch(() => undefined) }} />}
+      {selectedTicket && activePage !== 'AI Triage' && <TicketDrawer key={selectedTicket.id} ticket={selectedTicket} canOperate={Boolean(currentUser?.roles.some((role) => ['support_agent', 'support_manager', 'administrator'].includes(role)))} onClose={() => setSelectedTicket(null)} onReview={handleReview} onStatusUpdate={handleStatusUpdate} onAssign={handleAssignment} onReply={() => { void api.tickets().then((fresh) => { setTickets(fresh); setSelectedTicket((current) => current ? fresh.find((item) => item.id === current.id) ?? null : null) }).catch(() => setApiError('Refresh to see updated ticket recommendations.')); void api.dashboard().then(setDashboard).catch(() => undefined) }} />}
     </div>
   )
 }

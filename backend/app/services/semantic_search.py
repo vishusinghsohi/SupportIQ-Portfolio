@@ -51,27 +51,39 @@ def _chunks(content: str, tokenizer) -> list[str]:
     ]
 
 
-def index_documents(db: Session, document_id: int | None = None) -> int:
+def index_documents(db: Session, document_id: int | None = None, *, preserve_rows: bool = False) -> int:
     if db.get_bind().dialect.name != "postgresql":
         raise ValueError("Semantic indexing requires PostgreSQL with pgvector")
     organization_id = db.info.get("organization_id", 1)
     set_scope(db, organization_id)
     model = encoder()
     db.execute(text("SELECT pg_advisory_xact_lock(32849, :org)"), {"org": organization_id})
-    query = select(KnowledgeBaseDocument).where(KnowledgeBaseDocument.fictional_demo.is_(organization_id == 1))
+    query = select(KnowledgeBaseDocument).where(
+        KnowledgeBaseDocument.organization_id == organization_id,
+        KnowledgeBaseDocument.fictional_demo.is_(organization_id == 1),
+    )
     if document_id is not None:
         query = query.where(KnowledgeBaseDocument.id == document_id)
     documents = db.scalars(query).all()
-    # Replace this model's index in one transaction, preserving legacy rows.
-    db.execute(text("""DELETE FROM document_embeddings
-                       WHERE organization_id = :org AND embedding_model = :model
-                         AND (CAST(:document AS integer) IS NULL OR document_id = :document)"""),
-               {"org": organization_id, "model": MODEL_KEY, "document": document_id})
-    statement = text("""
+    statement = """
         INSERT INTO document_embeddings
             (organization_id, document_id, chunk_text, chunk_index, semantic_embedding, embedding_model, document_revision)
         VALUES (:org, :document, :passage, :position, CAST(:embedding AS vector), :model, :revision)
-    """)
+    """
+    if preserve_rows:
+        statement += """
+            ON CONFLICT (document_id, embedding_model, chunk_index) WHERE embedding_model IS NOT NULL
+            DO UPDATE SET chunk_text = EXCLUDED.chunk_text, semantic_embedding = EXCLUDED.semantic_embedding,
+                          document_revision = EXCLUDED.document_revision
+            WHERE document_embeddings.organization_id = EXCLUDED.organization_id
+        """
+    else:
+        # Replace this model's index in one transaction, preserving legacy rows.
+        db.execute(text("""DELETE FROM document_embeddings
+                           WHERE organization_id = :org AND embedding_model = :model
+                             AND (CAST(:document AS integer) IS NULL OR document_id = :document)"""),
+                   {"org": organization_id, "model": MODEL_KEY, "document": document_id})
+    insert = text(statement)
     count = 0
     for document in documents:
         chunks = _chunks(document.content, model.tokenizer)
@@ -79,7 +91,7 @@ def index_documents(db: Session, document_id: int | None = None) -> int:
             continue
         texts = [f"{document.title[:200]} {document.category[:80]}: {chunk}" for chunk in chunks]
         embeddings = model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
-        db.execute(statement, [
+        db.execute(insert, [
             {"org": organization_id, "document": document.id, "passage": chunk, "position": position, "embedding": _vector(values),
              "model": MODEL_KEY, "revision": document.updated_at}
             for position, (chunk, values) in enumerate(zip(chunks, embeddings, strict=True))

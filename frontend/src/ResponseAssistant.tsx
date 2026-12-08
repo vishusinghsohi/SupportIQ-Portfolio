@@ -47,6 +47,8 @@ export function ResponseAssistantPage({ tickets, onPublished }: { tickets: Ticke
       if (updated.approval_status === 'sent') onPublished()
     } catch (error) {
       setError(String(error))
+      // Another session may have invalidated this draft since it was loaded.
+      await api.responseDrafts(ticketId).then(setDrafts).catch(() => undefined)
     } finally {
       setBusy(false)
     }
@@ -55,6 +57,7 @@ export function ResponseAssistantPage({ tickets, onPublished }: { tickets: Ticke
   return <div className="response-assistant-layout">
     <div className="panel response-assistant-controls">
       <h2>Response workspace</h2>
+      <p>New drafts use recent customer-visible conversation. Internal notes are excluded.</p>
       <label><span>Ticket</span><select aria-label="Ticket" value={ticketId} disabled={busy} onChange={(event) => {
         setTicketId(event.target.value)
         setDrafts([])
@@ -76,6 +79,7 @@ export function ResponseAssistantPage({ tickets, onPublished }: { tickets: Ticke
         <p>{draft.provider} · {draft.model_version} · {draft.approval_status}</p>
         <pre className="response-draft-body">{draft.body}</pre>
         <p>{draft.source_document_ids.length ? `Sources ${draft.source_document_ids.join(', ')}` : 'No qualifying source'}</p>
+        {draft.approval_status === 'stale' && <p role="status">New customer information arrived. Create a fresh draft before approval or publication.</p>}
         <DraftActions draft={draft} busy={busy} onApprove={() => void run(() => api.approveResponseDraft(draft.id))}
           onSend={() => void run(() => api.sendResponseDraft(draft.id))} />
       </>}

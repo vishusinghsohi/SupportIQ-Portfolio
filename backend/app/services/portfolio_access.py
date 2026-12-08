@@ -11,12 +11,12 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.db import SessionLocal, set_scope
-from app.models import Agent, KnowledgeBaseDocument, User
+from app.models import Agent, User
 from app.models.accounts import EmailAction, Membership, Organization
 from app.repositories.audit_repository import AuditRepository
 from app.schemas import TicketCreate
 from app.services.accounts import EMAIL_VALIDITY, create_user, create_workspace, revoke_sessions
-from app.services.semantic_search import index_documents
+from app.services.portfolio_knowledge import seed_portfolio_knowledge
 from app.services.ticket_service import create_ticket
 from app.services.time_service import utc_now
 
@@ -40,21 +40,13 @@ def issue(db: Session) -> tuple[str, list[tuple[str, str, str]]]:
         owner_assignment.is_available = False
 
     now = utc_now()
-    article = KnowledgeBaseDocument(
-        public_id="KB-PORTFOLIO-BILLING", title="Duplicate subscription invoice", category="Billing",
-        content="For duplicate billing or annual subscription charges, verify both invoice numbers against the "
-                "fictional billing ledger. Send the details to Billing and Finance for review. Never request card details.",
-        fictional_demo=False, updated_at=now,
-    )
-    db.add(article)
+    seed_portfolio_knowledge(db, semantic_search=settings.semantic_search)
     create_ticket(db, TicketCreate(
         subject="Duplicate billing on the annual subscription",
         description="Our fictional business received two annual subscription invoices. Please review the duplicate charge.",
         customer_name="Portfolio customer", customer_email=address(grant, "customer"),
     ))
     db.flush()
-    if settings.semantic_search:
-        index_documents(db, article.id)
 
     links = []
     for alias, role in REVIEW_ROLES:

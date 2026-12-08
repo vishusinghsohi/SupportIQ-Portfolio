@@ -7,10 +7,10 @@ from sqlalchemy import delete, func, select, text
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.models import AuditLog, KnowledgeBaseDocument, Ticket
+from app.models import AuditLog, Ticket
 from app.models.accounts import EmailAction, Organization, RequestBucket, Workspace
 from app.schemas import TicketCreate
-from app.services.semantic_search import index_documents
+from app.services.portfolio_knowledge import seed_portfolio_knowledge
 from app.services.ticket_service import create_ticket
 from app.services.time_service import utc_now
 
@@ -59,16 +59,7 @@ def require_ticket_capacity(db: Session) -> None:
 def seed_workspace(db: Session, user) -> None:
     """Give the reviewer an example ticket tied to a fictional customer address."""
     now = utc_now()
-    article = KnowledgeBaseDocument(
-        public_id="KB-PORTFOLIO-BILLING", title="Duplicate subscription invoice", category="Billing",
-        content="For duplicate subscription charges, verify both invoice numbers against the fictional billing "
-                "ledger. Send the details to Billing and Finance for review. Never request card details.",
-        fictional_demo=False, updated_at=now,
-    )
-    db.add(article)
-    db.flush()
-    if settings.semantic_search:
-        index_documents(db, article.id)
+    seed_portfolio_knowledge(db, semantic_search=settings.semantic_search)
     create_ticket(db, TicketCreate(
         subject="Duplicate billing on the annual subscription",
         description="Our fictional business received two annual subscription invoices. Please review the duplicate charge.",

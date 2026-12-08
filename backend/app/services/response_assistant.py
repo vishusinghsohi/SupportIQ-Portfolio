@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.models import KnowledgeBaseDocument, Ticket
 from app.services.semantic_search import Source, semantic_sources
+from app.services.conversation_context import conversation_text
 
 logger = logging.getLogger(__name__)
 INJECTION_PATTERNS = (
@@ -49,8 +50,8 @@ def _tokens(value: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]{3,}", value.lower())) - stop
 
 
-def retrieve_documents(db: Session, ticket: Ticket, limit: int = 3) -> list[KnowledgeBaseDocument]:
-    query = _tokens(f"{ticket.subject} {ticket.description}")
+def retrieve_documents(db: Session, ticket: Ticket, limit: int = 3, *, question: str | None = None) -> list[KnowledgeBaseDocument]:
+    query = _tokens(question if question is not None else f"{ticket.subject} {ticket.description}")
     candidates = db.scalars(select(KnowledgeBaseDocument).where(KnowledgeBaseDocument.fictional_demo.is_(db.info.get("organization_id", 1) == 1)))
     scored = [
         (len(query & _tokens(f"{doc.title} {doc.category} {doc.content}")), doc)
@@ -106,7 +107,7 @@ def _generate(question: str, sources: list[Source]) -> str:
 
 
 def build_response_draft(db: Session, ticket: Ticket) -> Draft:
-    question = f"{ticket.subject}\n{ticket.description}"
+    question = conversation_text(db, ticket)
     if _unsafe(question):
         return Draft("safety-filter", "guard-v1", "Instruction-like content detected. Agent investigation required.", [], "blocked")
 
@@ -120,11 +121,14 @@ def build_response_draft(db: Session, ticket: Ticket) -> Draft:
         except (SQLAlchemyError, httpx.HTTPError, httpx2.HTTPError, ImportError, OSError, ValueError, RuntimeError) as exc:
             logger.warning("Semantic retrieval unavailable (%s)", type(exc).__name__)
     if sources is None:
-        documents = retrieve_documents(db, ticket)
+        documents = retrieve_documents(db, ticket, question=question)
         return _fallback([Source(doc.public_id, doc.title, doc.content) for doc in documents])
     if not sources or settings.rag_provider == "none" or (settings.environment == "production" and not settings.allow_external_ai):
         return _fallback(sources, "-semantic")
 
+    # Conversation text is not approved for outbound processing. Keep updated drafts local.
+    if question != f"{ticket.subject}\n{ticket.description}":
+        return _fallback(sources, "-conversation")
     try:
         payload = json.loads(_generate(question, sources))
         body, citations = payload["body"], payload["citations"]

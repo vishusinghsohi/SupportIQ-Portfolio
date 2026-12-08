@@ -13,6 +13,7 @@ from app.models import (
     Customer,
     Department,
     HumanReviewDecision,
+    GeneratedResponse,
     SLAPolicy,
     SLAEvent,
     Ticket,
@@ -27,6 +28,7 @@ from app.repositories.ticket_repository import TicketRepository
 from app.schemas import TicketCreate, TicketReview, TicketStatusUpdate
 from app.services.time_service import ensure_utc, utc_now
 from app.services.triage import TriageResult, triage_engine
+from app.services.conversation_context import conversation_text
 
 
 ALLOWED_TRANSITIONS: dict[str, set[str]] = {
@@ -175,7 +177,9 @@ def review_ticket(db: Session, ticket: Ticket, payload: TicketReview, actor: Use
     original_priority = ticket.priority
     original_department = _department_name(db, ticket.department_id) if ticket.department_id else (recommended_department(db, ticket) or "Technical Support")
     new_priority = payload.priority or original_priority
-    new_department = payload.department or original_department
+    new_department = payload.department or (recommended_department(db, ticket) if ticket.review_required else None) or original_department
+    if ticket.priority == "Critical" and original_department == "Incident Management" and not payload.department:
+        new_department = original_department
     confirmation_required = requires_priority_confirmation(ticket)
     if confirmation_required and payload.priority is None:
         raise HTTPException(status_code=422, detail="Select a priority before completing review")
@@ -285,7 +289,40 @@ def add_comment(db: Session, ticket: Ticket, body: str, visibility: str, actor: 
     if visibility == "public":
         ticket.last_activity = "Support replied" if staff else "Customer commented"
     db.flush()
+    if not staff and visibility == "public":
+        reassess_customer_update(db, ticket, actor)
     return comment
+
+
+def reassess_customer_update(db: Session, ticket: Ticket, actor: User) -> None:
+    """Invalidate unsent drafts and record advisory triage without changing confirmed SLA."""
+    now = utc_now()
+    drafts = list(db.scalars(select(GeneratedResponse).where(
+        GeneratedResponse.ticket_id == ticket.id,
+        GeneratedResponse.organization_id == ticket.organization_id,
+        GeneratedResponse.approval_status.in_(("draft", "approved")),
+    ).with_for_update()))
+    for draft in drafts:
+        draft.approval_status = "stale"
+    # Closed/resolved tickets require an explicit reopen, not an implicit status change.
+    if ticket.status not in {"Resolved", "Closed"}:
+        triage = triage_engine.predict(ticket.subject, conversation_text(db, ticket))
+        # Keep confirmed critical incident routing protected; predictions remain advisory.
+        ticket.review_required = True
+        _record_prediction(db, ticket, triage, now)
+        ticket.category = triage.category
+        category = _category(db, triage.category)
+        ticket.category_id = category.id if category else None
+        ticket.sentiment = triage.sentiment
+        ticket.confidence = triage.confidence
+        ticket.ai_source = triage.source
+        ticket.model_version = triage.model_version
+        _status_history(db, ticket, "Human Review", actor, "Customer provided new information; review required")
+        ticket.last_activity = "Customer update requires human review"
+    AuditRepository().add(db, ticket=ticket, action="Customer conversation updated",
+                          actor=actor.full_name, actor_user_id=actor.id,
+                          details=f"Invalidated {len(drafts)} unsent draft(s); confirmed priority unchanged.",
+                          created_at=now)
 
 
 def allowed_statuses(ticket: Ticket) -> set[str]:

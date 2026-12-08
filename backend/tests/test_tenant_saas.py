@@ -172,7 +172,43 @@ def test_bounded_self_service_and_customer_view(saas, monkeypatch):
     reply = f"/api/response-drafts/{draft['id']}"
     assert reviewer.post(reply + "/send").status_code == 409
     assert reviewer.post(reply + "/approve").status_code == 200
-    assert reviewer.post(reply + "/send").status_code == 200
+    before_update = reviewer.get(ticket_path).json()
+    assert reviewer.post(ticket_path + "/comments", json={
+        "body": "Internal note about webhook delivery failures.", "visibility": "internal",
+    }).status_code == 201
+    assert reviewer.get(ticket_path).json()["review_required"] is False
+    assert reviewer.post("/api/auth/portfolio-view", json={"view": "customer"}).status_code == 200
+    assert reviewer.post(ticket_path + "/comments", json={
+        "body": "Password reset email is missing; I cannot log in to check the invoice.", "visibility": "public",
+    }).status_code == 201
+    assert reviewer.post("/api/auth/portfolio-view", json={"view": "agent"}).status_code == 200
+    assert reviewer.post(reply + "/send").status_code == 409
+    updated = reviewer.get(ticket_path).json()
+    assert updated["review_required"] is True
+    for field in ("priority", "sla_target_hours", "sla_due_at"):
+        assert updated[field] == before_update[field]
+    drafts = reviewer.get(ticket_path + "/response-drafts").json()
+    assert next(item for item in drafts if item["id"] == draft["id"])["approval_status"] == "stale"
+    renewed_review = {"action": "approve"}
+    if reviewer.get(ticket_path).json()["priority_confirmation_required"]:
+        renewed_review["priority"] = "Medium"
+    result = reviewer.post(ticket_path + "/review", json=renewed_review)
+    assert result.status_code == 200, result.text
+    assert reviewer.patch(ticket_path + "/status", json={"status": "In Progress"}).status_code == 200
+    new_draft = reviewer.post(ticket_path + "/response-draft").json()
+    assert "KB-PORTFOLIO-LOGIN" in new_draft["source_document_ids"]
+    from app.models import Ticket
+    from app.services.conversation_context import conversation_text
+
+    with Session(runtime) as db:
+        set_scope(db, organization)
+        ticket = db.scalar(select(Ticket).where(Ticket.public_id == initial_ticket))
+        context = conversation_text(db, ticket)
+        assert "Password reset email is missing" in context
+        assert "Internal note about webhook delivery failures" not in context
+    fresh_reply = f"/api/response-drafts/{new_draft['id']}"
+    assert reviewer.post(fresh_reply + "/approve").status_code == 200
+    assert reviewer.post(fresh_reply + "/send").status_code == 200
     assert reviewer.patch(ticket_path + "/status", json={"status": "Resolved"}).status_code == 200
     assert reviewer.get("/api/dashboard").json()["resolved_tickets"] == 1
     assert reviewer.post("/api/auth/portfolio-view", json={"view": "customer"}).status_code == 200
@@ -248,7 +284,10 @@ def test_portfolio_invite_redeem_isolated_and_revocable(saas, monkeypatch):
         "title": "Private reviewer workspace guidance", "category": "Billing",
         "content": "Only the current reviewer and authorized staff may view this fictional article.",
     }).status_code == 201
-    assert len(other.get("/api/knowledge-base").json()) == 1
+    from app.services.portfolio_knowledge import PORTFOLIO_POLICIES
+    other_docs = other.get("/api/knowledge-base").json()
+    assert len(other_docs) == len(PORTFOLIO_POLICIES)
+    assert all(doc["title"] != "Private reviewer workspace guidance" for doc in other_docs)
 
     with Session(engine) as db, db.begin():
         portfolio_access.revoke(db, grant)
@@ -317,6 +356,67 @@ def test_priority_monitor_is_scoped_and_retries_failed_delivery(saas, monkeypatc
         assert priority_review.alert_overdue(db, recipient, as_of + timedelta(minutes=10)) == 1
     assert len(messages) == 2
     assert all(message[0] == recipient and "queue@example.com" not in message[2] for message in messages)
+
+
+@pytest.mark.skipif(os.getenv("SUPPORTIQ_TEST_EMBEDDINGS") != "1", reason="Requires MiniLM")
+def test_portfolio_backfill_rebuilds_vectors_in_place(saas, monkeypatch):
+    from sqlalchemy import select
+    from app.models import KnowledgeBaseDocument
+    from app.services import portfolio_access
+    from app.services.portfolio_backfill import backfill_organization, portfolio_organizations
+    from app.services.portfolio_knowledge import PORTFOLIO_POLICIES
+    from app.services.semantic_search import semantic_sources
+    from app.services.time_service import utc_now
+
+    runtime, _ = saas
+    monkeypatch.setattr(portfolio_access, "settings", replace(accounts.settings, semantic_search=False))
+
+    def create_older_workspace(name, *, portfolio=False):
+        with Session(runtime) as db, db.begin():
+            user = accounts.create_user(db, f"{uuid4().hex}@example.com", "QA owner", PASSWORD)
+            return accounts.create_workspace(db, name, user.id, portfolio=portfolio).id
+
+    target = create_older_workspace("Older self-service portfolio", portfolio=True)
+    other = create_older_workspace("Second older portfolio", portfolio=True)
+    ordinary = create_older_workspace("Portfolio review 0000000000000000")
+    with Session(runtime) as db, db.begin():
+        portfolio_access.issue(db)
+        invited = db.info["organization_id"]
+    with Session(runtime) as db, db.begin():
+        set_scope(db, target)
+        article = KnowledgeBaseDocument(
+            public_id="KB-PORTFOLIO-BILLING", title="Customized billing", category="Billing",
+            content="Existing workspace guidance on duplicate invoices.", fictional_demo=False, updated_at=utc_now(),
+        )
+        db.add(article)
+        db.flush()
+        original_id = article.id
+
+    with Session(runtime) as db:
+        eligible = portfolio_organizations(db)
+        assert {target, other, invited}.issubset(eligible)
+        assert ordinary not in eligible and 1 not in eligible
+        for organization_id in (1, ordinary):
+            with pytest.raises(ValueError):
+                backfill_organization(db, organization_id)
+
+    for expected in (14, 0):
+        with Session(runtime) as db, db.begin():
+            assert backfill_organization(db, target) == (expected, len(PORTFOLIO_POLICIES))
+            assert db.get(KnowledgeBaseDocument, original_id).title == "Customized billing"
+            vector_ids = db.scalars(text("SELECT id FROM document_embeddings ORDER BY id")).all()
+            assert len(vector_ids) == len(PORTFOLIO_POLICIES)
+            if expected:
+                first_ids = vector_ids
+            else:
+                assert vector_ids == first_ids
+            sources = semantic_sources(db, "My password reset email never arrived, so I cannot log in.")
+            assert "KB-PORTFOLIO-LOGIN" in {source.public_id for source in sources}
+
+    with Session(runtime) as db:
+        set_scope(db, other)
+        assert db.scalars(select(KnowledgeBaseDocument.id)).all() == []
+        assert db.scalars(text("SELECT id FROM document_embeddings")).all() == []
 
 
 def test_tenant_boundary_auth_and_workflow(saas):
